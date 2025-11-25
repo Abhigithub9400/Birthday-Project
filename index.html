@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Lady Superstar (Captain Cool)</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+        min-height: 100vh;
+        position: relative;
+    }
+
+    /* Background with semi-transparent overlay */
+    .background {
+        position: fixed;
+        inset: 0;
+        background: url('photo_bg.jfif') no-repeat center center/cover;
+        z-index: 0;
+    }
+
+    .background::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+    }
+
+    /* Floating balloons decoration */
+    .balloon {
+        position: fixed;
+        width: 50px;
+        height: 70px;
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        opacity: 0.7;
+        z-index: 1;
+        animation: float 15s infinite ease-in-out;
+    }
+
+    .balloon:nth-child(1) {
+        background: linear-gradient(135deg, #ff69b4, #ff1493);
+        left: 10%;
+        top: 20%;
+        animation-delay: 0s;
+    }
+
+    .balloon:nth-child(2) {
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        right: 15%;
+        top: 30%;
+        animation-delay: 2s;
+    }
+
+    .balloon:nth-child(3) {
+        background: linear-gradient(135deg, #87ceeb, #4169e1);
+        left: 20%;
+        top: 60%;
+        animation-delay: 4s;
+    }
+
+    .balloon:nth-child(4) {
+        background: linear-gradient(135deg, #ff6347, #dc143c);
+        right: 10%;
+        top: 70%;
+        animation-delay: 6s;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        25% { transform: translateY(-30px) rotate(5deg); }
+        50% { transform: translateY(-60px) rotate(-5deg); }
+        75% { transform: translateY(-30px) rotate(5deg); }
+    }
+
+    /* Content container */
+    .content {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+
+    /* Title with glow effect */
+    .title {
+        text-align: center;
+        font-size: clamp(28px, 5vw, 56px);
+        font-weight: bold;
+        color: white;
+        text-shadow: 
+            0 0 10px #ff69b4,
+            0 0 20px #ff69b4,
+            0 0 30px #ff69b4,
+            0 0 40px #ff1493,
+            0 0 70px #ff1493;
+        margin: 30px 0 50px;
+        animation: glow 2s ease-in-out infinite alternate;
+        line-height: 1.3;
+        padding: 0 15px;
+    }
+
+    @keyframes glow {
+        from {
+            text-shadow: 
+                0 0 10px #ff69b4,
+                0 0 20px #ff69b4,
+                0 0 30px #ff69b4;
+        }
+        to {
+            text-shadow: 
+                0 0 20px #ff69b4,
+                0 0 30px #ff1493,
+                0 0 40px #ff1493,
+                0 0 50px #ff1493,
+                0 0 60px #ff1493;
+        }
+    }
+
+    /* Photo gallery container */
+    .gallery-container {
+        width: 100%;
+        max-width: 1400px;
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 50px;
+        padding: 0 20px;
+    }
+
+    /* Photo slider columns */
+    .photo-column {
+        flex: 1;
+        height: 500px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+    }
+
+    .photo-column img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+        opacity: 0;
+        transform: scale(1);
+        animation: slideShow 16s infinite;
+    }
+
+    @keyframes slideShow {
+        0% { opacity: 0; transform: scale(1); }
+        6.25% { opacity: 1; transform: scale(1.05); }
+        18.75% { opacity: 1; transform: scale(1.08); }
+        25% { opacity: 0; transform: scale(1); }
+        100% { opacity: 0; transform: scale(1); }
+    }
+
+    .photo-column img:nth-child(1) { animation-delay: 0s; }
+    .photo-column img:nth-child(2) { animation-delay: 4s; }
+    .photo-column img:nth-child(3) { animation-delay: 8s; }
+    .photo-column img:nth-child(4) { animation-delay: 12s; }
+
+    /* Play button */
+    .play-container {
+        margin: 30px 0;
+    }
+
+    .play-btn {
+        padding: 20px 50px;
+        font-size: 28px;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        background: linear-gradient(135deg, #ff007f, #ff4dc4, #ff69b4);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 8px 30px rgba(255, 77, 196, 0.5);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .play-btn::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    .play-btn:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    .play-btn:hover {
+        transform: scale(1.08) translateY(-3px);
+        box-shadow: 0 12px 40px rgba(255, 77, 196, 0.7);
+    }
+
+    .play-btn:active {
+        transform: scale(1.02);
+    }
+
+    /* Video modal */
+    #videoModal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    #videoModal video {
+        width: 90%;
+        max-width: 900px;
+        max-height: 80vh;
+        border-radius: 20px;
+        box-shadow: 0 0 50px rgba(255, 105, 180, 0.5);
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 40px;
+        color: white;
+        cursor: pointer;
+        z-index: 1001;
+        transition: transform 0.3s;
+    }
+
+    .close-btn:hover {
+        transform: scale(1.2) rotate(90deg);
+    }
+
+    /* Sparkles effect */
+    .sparkle {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: white;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 3;
+        animation: sparkle 2s infinite;
+    }
+
+    @keyframes sparkle {
+        0%, 100% { opacity: 0; transform: scale(0); }
+        50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Responsive design */
+    @media (max-width: 968px) {
+        .gallery-container {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .photo-column {
+            height: 350px;
+        }
+
+        .title {
+            margin: 20px 0 30px;
+        }
+
+        .play-btn {
+            font-size: 24px;
+            padding: 16px 40px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .photo-column {
+            height: 300px;
+        }
+
+        .play-btn {
+            font-size: 20px;
+            padding: 14px 35px;
+        }
+
+        .balloon {
+            width: 35px;
+            height: 50px;
+        }
+
+        #videoModal video {
+            width: 95%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Floating balloons -->
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+
+<!-- Background -->
+<div class="background"></div>
+
+<!-- Main content -->
+<div class="content">
+    <h1 class="title">Happy Birthday Lady Superstar<br>(Captain Cool)</h1>
+
+    <!-- Photo gallery -->
+    <div class="gallery-container">
+        <!-- Left column -->
+        <div class="photo-column">
+            <img src="photos/photo1.jfif" alt="Memory 1">
+            <img src="photos/photo3.png" alt="Memory 2">
+            <img src="photos/photo5.jpg" alt="Memory 3">
+            <img src="photos/photo6.jpg" alt="Memory 4">
+        </div>
+
+        <!-- Right column -->
+        <div class="photo-column">
+            <img src="photos/photo3.png" alt="Memory 5">
+            <img src="photos/photo5.jpg" alt="Memory 6">
+            <img src="photos/photo1.jfif" alt="Memory 7">
+            <img src="photos/photo6.jpg" alt="Memory 8">
+        </div>
+    </div>
+
+    <!-- Play button -->
+    <div class="play-container">
+        <button class="play-btn" onclick="openVideo()">▶ Play Special Video</button>
+    </div>
+</div>
+
+<!-- Video modal -->
+<div id="videoModal" onclick="closeVideo()">
+    <span class="close-btn" onclick="closeVideo()">×</span>
+    <video id="birthdayVideo" controls onclick="event.stopPropagation()">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+function openVideo() {
+    const modal = document.getElementById("videoModal");
+    const video = document.getElementById("birthdayVideo");
+    modal.style.display = "flex";
+    video.play();
+}
+
+function closeVideo() {
+    const modal = document.getElementById("videoModal");
+    const video = document.getElementById("birthdayVideo");
+    modal.style.display = "none";
+    video.pause();
+}
+
+// Create sparkles randomly
+function createSparkle() {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * window.innerWidth + 'px';
+    sparkle.style.top = Math.random() * window.innerHeight + 'px';
+    sparkle.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(sparkle);
+    
+    setTimeout(() => sparkle.remove(), 2000);
+}
+
+setInterval(createSparkle, 300);
+
+// Keyboard support for closing modal
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeVideo();
+});
+</script>
+
+</body>
+</html>
